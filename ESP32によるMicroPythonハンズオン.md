@@ -52,12 +52,12 @@
 
 ## MicroPythonファームの書き込み
 
-(備忘録 - ESP32-VSCode-microPythonでの開発環境の構築)[https://qiita.com/kotaproj/items/b53006aef9d04053a5ee]
+[備忘録 - ESP32-VSCode-microPythonでの開発環境の構築](https://qiita.com/kotaproj/items/b53006aef9d04053a5ee)
 を参照のこと
 
 ## VSCode上にMicroPython開発環境を構築
 
-(備忘録 - ESP32-VSCode-microPythonでの開発環境の構築)[https://qiita.com/kotaproj/items/b53006aef9d04053a5ee]
+[備忘録 - ESP32-VSCode-microPythonでの開発環境の構築](https://qiita.com/kotaproj/items/b53006aef9d04053a5ee)
 を参照のこと
 
 # Lチカをする
