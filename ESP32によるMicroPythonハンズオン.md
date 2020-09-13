@@ -10,3 +10,4 @@
 - [MicroPython公式ドキュメント - ESP32用クイックリファレンス](https://micropython-docs-ja.readthedocs.io/ja/latest/esp32/quickref.html)
 
 
+https://deviceplus.jp/hobby/entry_003/
