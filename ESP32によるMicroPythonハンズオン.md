@@ -8,6 +8,8 @@
 
 - [MicroPython公式ドキュメント](https://micropython-docs-ja.readthedocs.io/ja/latest/index.html)
 - [MicroPython公式ドキュメント - ESP32用クイックリファレンス](https://micropython-docs-ja.readthedocs.io/ja/latest/esp32/quickref.html)
+- [ラピスセミコンダクタ マイコン豆知識](https://www.lapis-semi.com/jp/common/miconlp/)
+
 
 # ESP32-DevKitC ESP-WROOM-32開発ボードについて
 
@@ -93,32 +95,19 @@ led.value(0)
   - GPIOは、集積回路やコンピュータボード上の一般的なピン
   - その動作（入力ピンであるか出力ピンであるかを含む）は、実行時にユーザによって制御可能
   - GPIOは"General-purpose input/output"の略で、「汎用入出力」を意味する
-  - ESP32の場合、GPIOを出力設定にし、HIGH(1)を指定すると3.3Vが出力される。LOW(0)指定時は、0Vとなる
-
-
-# 組み込みにおけるPythonの話（割愛候補）
-
-- MicroPython
-  - [公式](https://micropython.org/)
-```
-MicroPythonは各モジュールにPythonの機能のサブセットを実装しています。
-拡張性を容易にするために、標準の Python モジュールの MicroPython 版には通常、 
-u ("micro")接頭辞が付いています。
-特定の MicroPython の亜種またはポートには、(リソースの制約またはその他の制限のために)
-この一般的なドキュメンテーションに記載されている機能/関数がサポートされていないことがあります。
-```
-  - [クイックリファレンス](https://micropython-docs-ja.readthedocs.io/ja/latest/esp32/quickref.html)
-  - [ESP32用MicroPythonポーティング](https://github.com/micropython/micropython/tree/master/ports/esp32)
-    - ！！！ハード仕様とポーティングは完全一致でないため、注意！！！
-      - [メモ]ADCを例に説明
-- CircuitPython 
-```
-CircuitPython[5]はMicroPythonから派生した、
-教育および初心者向けのオープンソースのプログラミング言語である。
-CircuitPythonは、Adafruit Industriesが開発を支援しており、
-Python 3プログラミング言語のC言語によるソフトウェア実装である。
-[3] 数種類の現行のマイクロコントローラに移植されている。
-```
+  - ESP32の場合、GPIOを出力設定にし、
+    - HIGH(1)を指定すると3.3Vが出力される
+    - LOW(0)指定時は、0Vとなる
+- I2C
+  - I2C（Inter-Integrated Circuit）はフィリップス社（現NXP社）が提唱する通信インターフェース
+  - クロックに同期させてデータの通信を行う同期式シリアル通信のひとつ
+  - I2CはSPIと並んで，E2PROMやセンサとのデータ通信によく使われる
+  - I2Cでは，クロック（SCL），データ入出力（SDA）の2本の信号線を用いて通信
+  - [I2Cってなに？](https://www.lapis-semi.com/jp/common/miconlp/tips/2-17-i2c%E3%81%A8%E3%81%AF/)
+- SPI
+  - SPI（Serial Peripheral Interface）はクロックに同期させてデータの通信を行う
+同期式シリアル通信のひとつ
+  - [SPIってなに？](https://www.lapis-semi.com/jp/common/miconlp/tips/2-18-spi%e3%81%a8%e3%81%af/)
 
 ---
 ---
@@ -491,9 +480,39 @@ response.close()
 
 ### Discordへのリクエスト
 
-(ESP32 - MicroPythonを使い、Discord-Webhooksへのリクエスト)[https://qiita.com/kotaproj/items/3b974425dfa2579afdbc]
+[ESP32 - MicroPythonを使い、Discord-Webhooksへのリクエスト](https://qiita.com/kotaproj/items/3b974425dfa2579afdbc)
 
 ---
+---
+
+# 発展
+
+## 組み込みにおけるPythonの話
+
+- MicroPython
+  - [公式](https://micropython.org/)
+```
+MicroPythonは各モジュールにPythonの機能のサブセットを実装しています。
+拡張性を容易にするために、標準の Python モジュールの MicroPython 版には通常、 
+u ("micro")接頭辞が付いています。
+特定の MicroPython の亜種またはポートには、(リソースの制約またはその他の制限のために)
+この一般的なドキュメンテーションに記載されている機能/関数がサポートされていないことがあります。
+```
+  - [クイックリファレンス](https://micropython-docs-ja.readthedocs.io/ja/latest/esp32/quickref.html)
+  - [ESP32用MicroPythonポーティング](https://github.com/micropython/micropython/tree/master/ports/esp32)
+    - ！！！ハード仕様とポーティングは完全一致でないため、注意！！！
+      - [メモ]ADCを例に説明
+- CircuitPython 
+```
+CircuitPython[5]はMicroPythonから派生した、
+教育および初心者向けのオープンソースのプログラミング言語である。
+CircuitPythonは、Adafruit Industriesが開発を支援しており、
+Python 3プログラミング言語のC言語によるソフトウェア実装である。
+[3] 数種類の現行のマイクロコントローラに移植されている。
+```
+
+# 参考コード例
+
 
 <a id="anchor_tutorial_thread"></a>
 
@@ -634,7 +653,10 @@ I (14791) phy: phy_version: 4102, 2fa7a43, Jul 15 2019, 13:06:06, 0, 0
 - 定期的に温度値（実際はランダムな値）が表示されます
   - ![ble004](https://user-images.githubusercontent.com/59393206/81467276-adbaf980-9212-11ea-9053-d64b2bc747c1.PNG)
 
----
+
+
+
+
 
 
 
