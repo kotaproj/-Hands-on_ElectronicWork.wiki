@@ -1,8 +1,55 @@
+
+- [はじめに](#anchor_hajimeni)
+- [参照サイト](#anchor_refsite)
+- [ESP32-DevKitC ESP-WROOM-32開発ボード](#anchor_espdevboard)
+  - [ESP32って何？](#anchor_espdevboard_espnani)
+  - [特徴](#anchor_espdevboard_tokutyou)
+- [開発環境の構築](#anchor_env)
+  - [ドライバのインストール](#anchor_env_driver)
+  - [MicroPythonファームの書き込み](#anchor_env_firm)
+  - [VSCode上にMicroPython開発環境を構築](#anchor_env_vscode)
+- [Lチカをする](#anchor_lchika)
+- [電流、電圧、抵抗の話](#anchor_densikairo)
+- [用語](#anchor_yougo)
+- [いろいろ動かしてみる](#anchor_iroiro)
+  - [スイッチの検出-1](#anchor_iroiro_sw1)
+  - [スイッチの検出-2(割り込みを使う)](#anchor_iroiro_sw2)
+  - [有機ELディスプレイ - SSD1306を制御する](#anchor_iroiro_oled)
+  - [タイマー関連](#anchor_iroiro_timer)
+    - [タイマー ONESHOT, 定期処理](#anchor_iroiro_timer_general)
+    - [タイマーを停止する](#anchor_iroiro_timer_deinit)
+  - [Wi-Fi関連](#anchor_iroiro_wifi)
+    - [アクセスポイントへの接続](#anchor_iroiro_wifi_ap)
+    - [HTTP通信](#anchor_iroiro_wifi_http)
+    - [Discordへのリクエスト](#anchor_iroiro_wifi_ifttt)
+- [発展](#anchor_advance)
+  - [組み込みにおけるPythonの話](#anchor_advance_embeded)
+- [参考コード例](#anchor_sample)
+  - [ストリーム関連(テキストIO)](#anchor_iroiro_streamio)
+    - [テキストファイルの書きこみ](#anchor_iroiro_streamio_write)
+    - [テキストファイルの読み込み](#anchor_iroiro_streamio_read)
+    - [テキストファイルのjsonと組み合わせ](#anchor_iroiro_streamio_json)
+  - [並行処理](#anchor_sample_thread)
+  - [ソケット通信](#anchor_sample_socket)
+  - [bluetooth](#anchor_sample_ble)
+    - [温度センサーのサンプルコードの動作方法](#anchor_sample_ble_sample)
+    - [温度センサーのサンプルコードの確認方法](#anchor_sample_ble_confirm)
+
+
+---
+---
+
+<a id="anchor_hajimeni"></a>
+
 # はじめに
 
 - 本ページは、電子工作の初心者向けのハンズオン資料である。
 - ESP32-DevKitC ESP-WROOM-32開発ボードを使用し実施する。
 - 言語は、MicroPythonを使用する。
+
+---
+
+<a id="anchor_refsite"></a>
 
 # 参照サイト
 
@@ -10,10 +57,15 @@
 - [MicroPython公式ドキュメント - ESP32用クイックリファレンス](https://micropython-docs-ja.readthedocs.io/ja/latest/esp32/quickref.html)
 - [ラピスセミコンダクタ マイコン豆知識](https://www.lapis-semi.com/jp/common/miconlp/)
 
+---
 
-# ESP32-DevKitC ESP-WROOM-32開発ボードについて
+<a id="anchor_espdevboard"></a>
+
+# ESP32-DevKitC ESP-WROOM-32開発ボード
 
 本ハンズオンは、ESP32が搭載された開発ボードで行う。
+
+<a id="anchor_espdevboard_espnani"></a>
 
 ## ESP32って何？
 
@@ -22,6 +74,8 @@
 - ESP32 と ESP-WROOM-32 の関係
   - WiFiのコントローラ搭載のため、日本で使用するには技適が必要
   - その技適を取得したモジュールがESP-WROOM-32
+
+<a id="anchor_espdevboard_tokutyou"></a>
 
 ## 特徴
 
@@ -36,7 +90,13 @@
 - 短所
   - スリープしないと電流を結構消費する(CPUが30~50mA)
 
+---
+
+<a id="anchor_env"></a>
+
 # 開発環境の構築
+
+<a id="anchor_env_driver"></a>
 
 ## ドライバのインストール
 
@@ -52,15 +112,23 @@
 
 参考 : [Macにドライバインストール時のトラブル](https://github.com/kotaproj/supportWebhooksBd/issues/2)
 
+<a id="anchor_env_firm"></a>
+
 ## MicroPythonファームの書き込み
 
 [備忘録 - ESP32-VSCode-microPythonでの開発環境の構築](https://qiita.com/kotaproj/items/b53006aef9d04053a5ee)
 を参照のこと
 
+<a id="anchor_env_vscode"></a>
+
 ## VSCode上にMicroPython開発環境を構築
 
 [備忘録 - ESP32-VSCode-microPythonでの開発環境の構築](https://qiita.com/kotaproj/items/b53006aef9d04053a5ee)
 を参照のこと
+
+---
+
+<a id="anchor_lchika"></a>
 
 # Lチカをする
 
@@ -81,6 +149,9 @@ led.value(1)
 # LEDを消灯
 led.value(0)
 ```
+---
+
+<a id="anchor_densikairo"></a>
 
 # 電流、電圧、抵抗の話
 
@@ -88,6 +159,10 @@ led.value(0)
 
 - [DEVICE PLUS - Arduino入門 第3回 電流、電圧？抵抗器？オームの法則って？](https://deviceplus.jp/hobby/entry_003/)
 - [電流回路をイメージする](http://www.max.hi-ho.ne.jp/lylle/denryu5.html)
+
+---
+
+<a id="anchor_yougo"></a>
 
 # 用語
 
@@ -112,17 +187,18 @@ led.value(0)
 ---
 ---
 
+<a id="anchor_iroiro"></a>
+
 # いろいろ動かしてみる
 
 ---
+---
 
-<a id="anchor_tutorial_sw1"></a>
+<a id="anchor_iroiro_sw1"></a>
 
 ## スイッチの検出-1
 
-
-
-をベースに回路の説明。
+ベースに回路の説明。
 
 - GPIOの入力を使って、スイッチの押下を検出する
   - プルアップ抵抗の概念が必要なので、下記のサイトをベースに解説する
@@ -141,7 +217,7 @@ led.value(0)
     - 状態を取得する
       - btn.value() - 0 or 1
 - サンプルコード
-```
+```python
 from machine import Pin
 
 # GPIO INPUT
@@ -160,7 +236,7 @@ btn.value()
 
 ---
 
-<a id="anchor_tutorial_sw2"></a>
+<a id="anchor_iroiro_sw2"></a>
 
 ## スイッチの検出-2(割り込みを使う)
 
@@ -183,7 +259,7 @@ btn.value()
     - 割り込みの設定を行う
       - btn.irq(trigger=Pin.IRQ_RISING, handler=irq_callback)
 - サンプルコード
-```
+```python
 from machine import Pin
 
 irq_count = 0
@@ -203,7 +279,7 @@ btn.irq(trigger=Pin.IRQ_RISING, handler=irq_callback)
 
 ---
 
-<a id="anchor_tutorial_oled"></a>
+<a id="anchor_iroiro_oled"></a>
 
 ## 有機ELディスプレイ - SSD1306を制御する
 
@@ -232,7 +308,7 @@ I2Cに関する説明
       - oled.text('world', 0, 10)
       - oled.show()
 - サンプルコード
-```
+```python
 import machine
 import ssd1306
 
@@ -251,81 +327,8 @@ oled.show()
 
 ---
 
-<a id="anchor_tutorial_streamio"></a>
 
-## ストリーム関連(テキストIO)
-
-esp32ファイル内にデータを残すということをいう
-
-- streamIOを使って、ファイルの読み書きを行う。
-
-<a id="anchor_tutorial_streamio_write"></a>
-
-### テキストファイルの書きこみ
-
-```
-import uio as io
-
-SETTINGS_TXT = "settings.txt"
-mojiretu = "0123456789abcdef"
-
-f = io.open(SETTINGS_TXT, "w")
-f.write(mojiretu)
-# ->16
-f.close()
-
-```
-
-
-<a id="anchor_tutorial_streamio_read"></a>
-
-## テキストファイルの読み込み
-
-```
-import uio as io
-
-SETTINGS_TXT = "settings.txt"
-
-f = io.open(SETTINGS_TXT, "r")
-yomidasi = f.read()
-f.close()
-
-print(yomidasi)
-# ->"0123456789abcdef"
-
-```
-
-<a id="anchor_tutorial_streamio_json"></a>
-
-## テキストファイルのjsonと組み合わせ
-
-```
-import uio as io
-import ujson as json
-
-SETTINGS_TXT = "settings.txt"
-wt_dict = {
-    "key1": "value1",
-    "key2": "value2",
-    "key3": "value3",
-}
-
-f = io.open(SETTINGS_TXT, "w")
-f.write(json.dumps(wt_dict))
-f.close()
-
-f = io.open(SETTINGS_TXT, "r")
-rd_dict = json.loads( f.read() )
-f.close()
-print(rd_dict)
-# ->{'key2': 'value2', 'key3': 'value3', 'key1': 'value1'}
-
-```
-
----
-
-
-<a id="anchor_tutorial_timer"></a>
+<a id="anchor_iroiro_timer"></a>
 
 ## タイマー関連
 
@@ -333,12 +336,12 @@ print(rd_dict)
 
 ---
 
-<a id="anchor_tutorial_timer_general"></a>
+<a id="anchor_iroiro_timer_general"></a>
 
 ### タイマー ONESHOT, 定期処理
 
 - サンプルコード
-```
+```python
 import machine
 import time
 
@@ -370,11 +373,11 @@ time.sleep(10)
 ```
 
 
-<a id="anchor_tutorial_timer_deinit"></a>
+<a id="anchor_iroiro_timer_deinit"></a>
 
 ### タイマーを停止する
 
-```
+```python
 tmr.deinit()
 ```
 
@@ -383,7 +386,7 @@ tmr.deinit()
 
 
 
-<a id="anchor_tutorial_wifi"></a>
+<a id="anchor_iroiro_wifi"></a>
 
 ## Wi-Fi関連
 
@@ -391,14 +394,14 @@ tmr.deinit()
 
 ---
 
-<a id="anchor_tutorial_wifi_ap"></a>
+<a id="anchor_iroiro_wifi_ap"></a>
 
 ### アクセスポイントへの接続
 
 - SSIDおよびPASSは、各自の環境に合わせ変更が必要
 
 - サンプルコード
-```
+```python
 import network
 import time
 
@@ -424,7 +427,7 @@ do_connect()
 ```
 - 実行結果
 
-```
+```python
 >>> import sample_wifi000
 I (18060) wifi: wifi driver task: 3ffd2bcc, prio:23, stack:3584, core=0
 略
@@ -443,14 +446,14 @@ network config: ('192.168.11.26', '255.255.255.0', '192.168.11.1', '192.168.11.1
 
 ---
 
-<a id="anchor_tutorial_wifi_http"></a>
+<a id="anchor_iroiro_wifi_http"></a>
 
 ### HTTP通信
 
 - urequestモジュールを使用する。
 - ※WiFiに接続している前提で記載します。
   - サンプルコード - HTTP GETメソッド
-```
+```python
 import urequests as requests
 
 url = "https://www.example.com/"
@@ -461,7 +464,7 @@ response.close()
 ```
   - 実行結果 - HTTP GETメソッド
 
-```
+```python
 >>> import sample_wifi000
 略
 
@@ -476,7 +479,7 @@ response.close()
 
 ---
 
-<a id="anchor_tutorial_wifi_ifttt"></a>
+<a id="anchor_iroiro_wifi_ifttt"></a>
 
 ### Discordへのリクエスト
 
@@ -485,7 +488,11 @@ response.close()
 ---
 ---
 
+<a id="anchor_advance"></a>
+
 # 発展
+
+<a id="anchor_advance_embeded"></a>
 
 ## 組み込みにおけるPythonの話
 
@@ -511,10 +518,85 @@ Python 3プログラミング言語のC言語によるソフトウェア実装�
 [3] 数種類の現行のマイクロコントローラに移植されている。
 ```
 
+<a id="anchor_sample"></a>
+
 # 参考コード例
 
+---
 
-<a id="anchor_tutorial_thread"></a>
+<a id="anchor_iroiro_streamio"></a>
+
+## ストリーム関連(テキストIO)
+
+esp32ファイル内にデータを残すということをいう
+
+- streamIOを使って、ファイルの読み書きを行う。
+
+<a id="anchor_iroiro_streamio_write"></a>
+
+### テキストファイルの書きこみ
+
+```python
+import uio as io
+
+SETTINGS_TXT = "settings.txt"
+mojiretu = "0123456789abcdef"
+
+f = io.open(SETTINGS_TXT, "w")
+f.write(mojiretu)
+# ->16
+f.close()
+
+```
+
+
+<a id="anchor_iroiro_streamio_read"></a>
+
+### テキストファイルの読み込み
+
+```python
+import uio as io
+
+SETTINGS_TXT = "settings.txt"
+
+f = io.open(SETTINGS_TXT, "r")
+yomidasi = f.read()
+f.close()
+
+print(yomidasi)
+# ->"0123456789abcdef"
+
+```
+
+<a id="anchor_iroiro_streamio_json"></a>
+
+### テキストファイルのjsonと組み合わせ
+
+```python
+import uio as io
+import ujson as json
+
+SETTINGS_TXT = "settings.txt"
+wt_dict = {
+    "key1": "value1",
+    "key2": "value2",
+    "key3": "value3",
+}
+
+f = io.open(SETTINGS_TXT, "w")
+f.write(json.dumps(wt_dict))
+f.close()
+
+f = io.open(SETTINGS_TXT, "r")
+rd_dict = json.loads( f.read() )
+f.close()
+print(rd_dict)
+# ->{'key2': 'value2', 'key3': 'value3', 'key1': 'value1'}
+
+```
+
+
+<a id="anchor_sample_thread"></a>
 
 ## 並行処理
 
@@ -542,7 +624,7 @@ _thread.start_new_thread(dummy_func, ())
 ```
 ---
 
-<a id="anchor_tutorial_socket"></a>
+<a id="anchor_sample_socket"></a>
 
 ## ソケット通信
 
@@ -597,17 +679,11 @@ rcv_func :  b'send 2' ('127.0.0.1', 61289)
 ---
 ---
 
-<a id="anchor_extra"></a>
-
-# 参考
-
----
-
-<a id="anchor_extra_ble"></a>
+<a id="anchor_sample_ble"></a>
 
 ## bluetooth
 
-<a id="anchor_extra_ble_sample"></a>
+<a id="anchor_sample_ble_sample"></a>
 
 ### 温度センサーのサンプルコードの動作方法
 
@@ -633,7 +709,7 @@ I (14791) phy: phy_version: 4102, 2fa7a43, Jul 15 2019, 13:06:06, 0, 0
 上記にて、bluetoothセンサーデバイスとしての準備ができました
 
 
-<a id="anchor_extra_ble_confirm"></a>
+<a id="anchor_sample_ble_confirm"></a>
 
 ### 温度センサーのサンプルコードの確認方法
 
@@ -652,12 +728,4 @@ I (14791) phy: phy_version: 4102, 2fa7a43, Jul 15 2019, 13:06:06, 0, 0
   - Updatingをタップします
 - 定期的に温度値（実際はランダムな値）が表示されます
   - ![ble004](https://user-images.githubusercontent.com/59393206/81467276-adbaf980-9212-11ea-9053-d64b2bc747c1.PNG)
-
-
-
-
-
-
-
-
 
