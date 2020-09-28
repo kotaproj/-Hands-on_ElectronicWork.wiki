@@ -19,7 +19,7 @@
 
 ## freeroutingのインストール
 
-- https://github.com/freerouting/freerouting
+- https://github.com/freerouting/freerouting/releases
 - 各OSにとって、インストールを実施する
 
 
